@@ -21,7 +21,7 @@
 -wishlist-
 | api | 경로 | 방식 | 필요 값 | 
 | ---------- | :--------- | :----------: | ----------: | 
-|위시리스트 불러오기 | api/wishlist | GET | x|
+|위시리스트 불러오기 | api/wishlist | GET | |
 |위시리스트 등록 | api/wishlist | POST | userId, movieId(req.body)|
 |위시리스트 삭제 | api/wishlist | DELETE | userId, movieId(req.body)|
 
@@ -32,13 +32,13 @@
 -boxoffice-
 | api | 경로 | 방식 | 필요 값 | 
 | ---------- | :--------- | :----------: | ----------: | 
-|박스오피스 불러오기 | /api/boxoffice/:year | GET | year(req.params)|
+|박스오피스 불러오기 | /api/boxoffice | GET | year(req.query)|
 
 -search-
 | api | 경로 | 방식 | 필요 값 | 
 | ---------- | :--------- | :----------: | ----------: | 
-| 영화 검색 | /api/movie/searchbar/:korTitle| GET | korTitle(req.params)|
-| 영화 상세검색 | /api/movie/detail/:id | GET | id(req.params)|
+| 영화 검색 | /api/movie/searchbar| GET | korTitle(req.query)|
+| 영화 상세검색 | /api/movie/detail | GET | id(req.query)|
 
 영화 검색에서 나오는 결과값 중 해당하는 것을 누르면 그 영화에 대한 id값을 토대로 상세검색
 
@@ -46,7 +46,7 @@
 | api | 경로 | 방식 | 필요 값 | 
 | ---------- | :--------- | :----------: | ----------: | 
 | 다이어리 리스트 | /api/diary | GET | x(로그인한 유저의 id값을 토대로 검색)|
-| 상세다이어리 | /api/diary/detail/:movieId/:diaryId | GET | movieId, diaryId(req.params)|
+| 상세다이어리 | /api/diary/detail | GET | movieId, diaryId(req.query)|
 |다이어리사진등록| /api/diary/image | POST| image(req.body)|
 |다이어리 등록 | /api/diary | POST | userId, movieId,memo,createDate,src(req.body)|
 |다이어리 메모 수정 | /api/diary/memo | PATCH | memo,userId,movieId(req.body)|
