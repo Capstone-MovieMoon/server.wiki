@@ -54,4 +54,4 @@
 |다이어리 사진 수정 | /api/diary/image | PATCH | image, diaryId(req.body)|
 |다이어리 삭제 | /api/diary | DELETE | diaryId(req.body)|
 
-사진은 여러개 받을 수 있고 사진 보내게 되면 사진의 정보가 배열방식으로 뜨게 되는데 여기서도 location을 src로 보내주면 됨 보내는 방식은 사진1, 사진2, 사진3으로 보내주면 됨
+사진은 여러개 받을 수 있고 사진 보내게 되면 사진의 정보가 배열방식으로 뜨게 되는데 여기서도 location을 src로 보내주면 됨 보내는 방식은 "사진1, 사진2, 사진3"으로 보내주면 됨
