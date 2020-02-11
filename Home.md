@@ -16,15 +16,18 @@
 이 파일의 location을 src로 보내면 유저의 프로필사진의 경로가 저장이 됨.
 
 프로필 사진은 무조건 1장만 보내야함. 여러개 보내면 오류발생이됨.
+위에서 로그아웃, 닉네임변경, 프로필사진 변경, 회원탈퇴는 현재 로그인 정보를 기반으로 해당하는 아이디의 id번호를 찾아서 삭제하기 때문에 로그인상태여야함
 
 -wishlist-
 | api | 경로 | 방식 | 필요 값 | 
 | ---------- | :--------- | :----------: | ----------: | 
 |위시리스트 불러오기 | api/wishlist | GET | x|
 |위시리스트 등록 | api/wishlist | POST | userId, movieId(req.body)|
-|위시리스트 삭제 | api/wishlist | DELETE | userI,d movieId(req.body)|
+|위시리스트 삭제 | api/wishlist | DELETE | userId, movieId(req.body)|
 
-위시리스트 불러오기에서는 로그인 상태면 로그인한 유저의 id값을 기본으로 해서 조회하게 되므로 값을 보낼필요가 없음
+위시리스트 불러오기에서는 로그인 상태이므로 로그인한 유저의 id값을 기본으로 해서 조회하게 되므로 값을 보낼필요가 없음
+
+그래서 로그인상태여야함
 
 -boxoffice-
 | api | 경로 | 방식 | 필요 값 | 
@@ -37,10 +40,18 @@
 | 영화 검색 | /api/movie/searchbar/:korTitle| GET | korTitle(req.params)|
 | 영화 상세검색 | /api/movie/detail/:id | GET | id(req.params)|
 
-영화 검색에서 나오는 결과값 중 해당하는 것을 누르면 그것에 대한 id값을 토대로 상세검색
+영화 검색에서 나오는 결과값 중 해당하는 것을 누르면 그 영화에 대한 id값을 토대로 상세검색
 
 -diary-
 | api | 경로 | 방식 | 필요 값 | 
 | ---------- | :--------- | :----------: | ----------: | 
 | 다이어리 리스트 | /api/diary | GET | x(로그인한 유저의 id값을 토대로 검색)|
-|
+| 상세다이어리 | /api/diary/detail/:movieId/:diaryId | GET | movieId, diaryId(req.params)|
+|다이어리사진등록| /api/diary/image | POST| image(req.body)|
+|다이어리 등록 | /api/diary | POST | userId, movieId,memo,createDate,src(req.body)|
+|다이어리 메모 수정 | /api/diary/memo | PATCH | memo,userId,movieId(req.body)|
+|다이어리 날짜 수정 | /api/diary/createDate | PATCH | createDate,userId,movieId|
+|다이어리 사진 수정 | /api/diary/image | PATCH | image, diaryId(req.body)|
+|다이어리 삭제 | /api/diary | DELETE | diaryId(req.body)|
+
+사진은 여러개 받을 수 있고 사진 보내게 되면 사진의 정보가 배열방식으로 뜨게 되는데 여기서도 location을 src로 보내주면 됨 보내는 방식은 사진1, 사진2, 사진3으로 보내주면 됨
