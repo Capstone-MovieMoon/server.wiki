@@ -8,7 +8,7 @@
 | 로그아웃  | /api/user/logout | POST | x|
 | 닉네임 변경| api/user/nickname|PATCH | nickname(req.body)|
 | 프로필사진 업로드 | api/user/image | POST | image(req.body)|
-| 프로필 사진 변경 | api/user/image | PATCH | src(req.body)|
+| 프로필 사진 변경 | api/user/image | PATCH | image(req.body)|
 | 회원 탈퇴 | api/user/delete | DELETE | x|
 
 프로필 사진 업로드에서 사진을 올리게 되면 이 사진이 aws의 s3에 저장이 됨.
