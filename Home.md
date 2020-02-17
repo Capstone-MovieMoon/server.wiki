@@ -48,7 +48,7 @@
 | 다이어리 리스트 | /api/diary | GET | x(로그인한 유저의 id값을 토대로 검색)|
 | 상세다이어리 | /api/diary/detail | GET | diaryId(req.query)|
 |다이어리사진등록| /api/diary/image | POST| image(req.body)|
-|다이어리 등록 | /api/diary | POST | userId, movieId,memo,createDate,src(req.body)|
+|다이어리 등록 | /api/diary | POST | userId, movieId,memo,createDate,image(req.body)|
 |다이어리 메모 수정 | /api/diary/memo | PATCH | memo,userId,movieId(req.body)|
 |다이어리 날짜 수정 | /api/diary/createDate | PATCH | createDate,userId,movieId|
 |다이어리 사진 수정 | /api/diary/image | PATCH | image, diaryId(req.body)|
