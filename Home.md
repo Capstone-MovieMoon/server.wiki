@@ -34,7 +34,8 @@ newWishlist는 방금 등록한 위시리스트
 -boxoffice-
 | api | 경로 | 방식 | 필요 값 | 반환 값 |
 | ---------- | :--------- | :----------: | ----------: | ----------: |
-|박스오피스 불러오기 | /api/boxoffice | GET | year (NotNull) (req.query)| json(boxOfficeList) |
+|박스오피스 불러오기 | /api/boxoffice | GET | year (NotNull) (req.query)| json(boxOfficeList)|
+
 boxofficeList는 year에 해당하는 모든 영화 리스트
 
 -search-
