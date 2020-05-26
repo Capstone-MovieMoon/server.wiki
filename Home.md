@@ -28,19 +28,24 @@
 위시리스트 불러오기에서는 로그인 상태이므로 로그인한 유저의 id값을 기본으로 해서 조회하게 되므로 값을 보낼필요가 없음
 
 그래서 로그인상태여야함
+wishlist는 내가 위시리스트에 넣어놓은 모든 위시리스트 목록
+newWishlist는 방금 등록한 위시리스트
 
 -boxoffice-
 | api | 경로 | 방식 | 필요 값 | 반환 값 |
 | ---------- | :--------- | :----------: | ----------: | ----------: |
 |박스오피스 불러오기 | /api/boxoffice | GET | year (NotNull) (req.query)| json(boxOfficeList) |
+boxofficeList는 year에 해당하는 모든 영화 리스트
 
 -search-
-| api | 경로 | 방식 | 필요 값 | 
-| ---------- | :--------- | :----------: | ----------: | 
-| 영화 검색 | /api/movie/searchbar| GET | korTitle(req.query)|
-| 영화 상세검색 | /api/movie/detail | GET | id(req.query)|
+| api | 경로 | 방식 | 필요 값 | 반환 값 |
+| ---------- | :--------- | :----------: | ----------: | ----------: | 
+| 영화 검색 | /api/movie/searchbar| GET | korTitle(req.query)| json(searchMovieList) |
+| 영화 상세검색 | /api/movie/detail | GET | id(req.query)| json(findDetailMovie) |
 
 영화 검색에서 나오는 결과값 중 해당하는 것을 누르면 그 영화에 대한 id값을 토대로 상세검색
+searchMovieList는 검색어를 포함한 모든 영화 리스트
+findDetailMovie는 리스트 중 선택한 영화 1개의 모든 정보
 
 -diary-
 | api | 경로 | 방식 | 필요 값 | 
