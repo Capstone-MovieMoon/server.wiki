@@ -19,7 +19,7 @@
 위에서 로그아웃, 닉네임변경, 프로필사진 변경, 회원탈퇴는 현재 로그인 정보를 기반으로 해당하는 아이디의 id번호를 찾아서 삭제하기 때문에 로그인상태여야함
 
 -wishlist-
-| api | 경로 | 방식 | 필요 값 | 
+| api | 경로 | 방식 | 필요 값 | 반환 값 | 
 | ---------- | :--------- | :----------: | ----------: | ----------:|
 |위시리스트 불러오기 | api/wishlist | GET | x | json(wishlist) |
 |위시리스트 등록 | api/wishlist | POST | userId (NotNull) , movieId (NotNull) (req.body)| json.(newWishlist)|
@@ -30,7 +30,7 @@
 그래서 로그인상태여야함
 
 -boxoffice-
-| api | 경로 | 방식 | 필요 값 | 
+| api | 경로 | 방식 | 필요 값 | 반환 값 |
 | ---------- | :--------- | :----------: | ----------: | ----------: |
 |박스오피스 불러오기 | /api/boxoffice | GET | year (NotNull) (req.query)| json(boxOfficeList) |
 
