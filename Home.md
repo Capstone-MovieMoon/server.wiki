@@ -49,16 +49,20 @@ searchMovieList는 검색어를 포함한 모든 영화 리스트
 findDetailMovie는 리스트 중 선택한 영화 1개의 모든 정보
 
 -diary-
-| api | 경로 | 방식 | 필요 값 | 
-| ---------- | :--------- | :----------: | ----------: | 
-| 다이어리 리스트 | /api/diary | GET | x(로그인한 유저의 id값을 토대로 검색)|
-| 상세다이어리 | /api/diary/detail | GET | diaryId(req.query)|
-|다이어리사진등록| /api/diary/image | POST| image(req.body)|
-|다이어리 등록 | /api/diary | POST | userId, movieId,memo,createDate,image,rating(req.body)|
-|다이어리 메모 수정 | /api/diary/memo | PATCH | memo,userId,movieId(req.body)|
-|다이어리 날짜 수정 | /api/diary/createDate | PATCH | createDate,userId,movieId|
-|다이어리 사진 수정 | /api/diary/image | PATCH | image, diaryId(req.body)|
-|다이어리 레이팅 수정 | /api/diary/myRating| PATCH | rating, userId, movieId |
-|다이어리 삭제 | /api/diary | DELETE | diaryId(req.body)|
+| api | 경로 | 방식 | 필요 값 | 반환 값 |
+| ---------- | :--------- | :----------: | ----------: | ----------: |
+| 다이어리 리스트 | /api/diary | GET | x(로그인한 유저의 id값을 토대로 검색)| json(loadDiary) |
+| 상세다이어리 | /api/diary/detail | GET | diaryId (NotNULL)(req.query)| json(loadDiaryDetail) |
+|다이어리사진등록| /api/diary/image | POST| image (NotNULL) (req.body)| json(req.files.map(v=>v.location) |
+|다이어리 등록 | /api/diary | POST | userId (NotNULL), movieId (NotNULL) ,memo (NotNULL) ,createDate (NotNULL) ,image(NULL허용),rating (NotNULL) (req.body)| 다이어리 등록 성공 문구 |
+|다이어리 메모 수정 | /api/diary/memo | PATCH | memo(NotNULL) ,userId(NotNULL) ,movieId(NotNULL) (req.body)| memo+수정성공문구 |
+|다이어리 날짜 수정 | /api/diary/createDate | PATCH | createDate(NotNULL) ,userId (NotNULL),movieId (NotNULL)| createDate+수정성공문구|
+|다이어리 사진 수정 | /api/diary/image | PATCH | image (NotNULL) , diaryId (NotNULL) (req.body)| 수정성공문구|
+|다이어리 레이팅 수정 | /api/diary/myRating| PATCH | rating (NotNULL) , userId (NotNULL) , movieId (NotNULL) | rating+수정성공문구 |
+|다이어리 삭제 | /api/diary | DELETE | diaryId (NotNULL) (req.body)| 삭제 성공문구 |
 
 사진은 여러개 받을 수 있고 사진 보내게 되면 사진의 정보가 배열방식으로 뜨게 되는데 여기서도 location을 src로 보내주면 됨 보내는 방식은 "사진1, 사진2, 사진3"으로 보내주면 됨
+loadDiary는 내가 작성한 모든 다이어리 리스트로 diarylist 테이블
+loadDiaryDetail은 내가 작성한 다이어리 중 선택한 것으로 diary 테이블과 movie테이블의 'korTitle','makingNation','releaseDate'랑
+이미지인 'src'를 가지고옴
+json(req.files.map(v=>v.location)은 이미지 경로들
