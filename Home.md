@@ -1,14 +1,14 @@
 기본 접속 ip주소 : 3.34.66.42
 
 -user-
-| api | 경로 | 방식 | 필요 값 | 
-| ---------- | :--------- | :----------: | ----------: | 
-| 회원가입 | /api/user | POST | userId, password, nickname (req.body) |
-| 로그인   | /api/user/login | POST | userId, password(req.body)|
-| 로그아웃  | /api/user/logout | POST | x|
-| 닉네임 변경| api/user/nickname|PATCH | nickname(req.body)|
-| 프로필사진 업로드 | api/user/image | POST | image(req.body)|
-| 프로필 사진 변경 | api/user/image | PATCH | image(req.body)|
+| api | 경로 | 방식 | 필요 값 | 반환 값 |
+| ---------- | :--------- | :----------: | ----------: | ----------: |
+| 회원가입 | /api/user | POST | userId(NotNull), password(NotNull), nickname(NotNull) (req.body) | 유저정보와 회원가입 성공문구 |
+| 로그인   | /api/user/login | POST | userId(NotNull), password(NotNull) (req.body)| nickname + 로그인 성공 문구 |
+| 로그아웃  | /api/user/logout | POST | x| x |
+| 닉네임 변경| api/user/nickname|PATCH | nickname(NotNull) (req.body)| nickname 변경완료 문구 |
+| 프로필사진 업로드 | api/user/image | POST | image (NotNull) (req.body)| req.file.location |
+| 프로필 사진 변경 | api/user/image | PATCH | image (NotNull) (req.body)| 사진등록완료문구 |
 | 회원 탈퇴 | api/user/delete | DELETE | x|
 
 프로필 사진 업로드에서 사진을 올리게 되면 이 사진이 aws의 s3에 저장이 됨.
@@ -20,10 +20,10 @@
 
 -wishlist-
 | api | 경로 | 방식 | 필요 값 | 
-| ---------- | :--------- | :----------: | ----------: | 
-|위시리스트 불러오기 | api/wishlist | GET | |
-|위시리스트 등록 | api/wishlist | POST | userId, movieId(req.body)|
-|위시리스트 삭제 | api/wishlist | DELETE | userId, movieId(req.body)|
+| ---------- | :--------- | :----------: | ----------: | ----------:|
+|위시리스트 불러오기 | api/wishlist | GET | x | json(wishlist) |
+|위시리스트 등록 | api/wishlist | POST | userId (NotNull) , movieId (NotNull) (req.body)| json.(newWishlist)|
+|위시리스트 삭제 | api/wishlist | DELETE | userId (NotNull), movieId (NotNull) (req.body)| 삭제성공문구 |
 
 위시리스트 불러오기에서는 로그인 상태이므로 로그인한 유저의 id값을 기본으로 해서 조회하게 되므로 값을 보낼필요가 없음
 
@@ -31,8 +31,8 @@
 
 -boxoffice-
 | api | 경로 | 방식 | 필요 값 | 
-| ---------- | :--------- | :----------: | ----------: | 
-|박스오피스 불러오기 | /api/boxoffice | GET | year(req.query)|
+| ---------- | :--------- | :----------: | ----------: | ----------: |
+|박스오피스 불러오기 | /api/boxoffice | GET | year (NotNull) (req.query)| json(boxOfficeList) |
 
 -search-
 | api | 경로 | 방식 | 필요 값 | 
