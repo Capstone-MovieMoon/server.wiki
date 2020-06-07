@@ -66,3 +66,10 @@ loadDiary는 내가 작성한 모든 다이어리 리스트로 diarylist 테이�
 loadDiaryDetail은 내가 작성한 다이어리 중 선택한 것으로 diary 테이블과 movie테이블의 'korTitle','makingNation','releaseDate'랑
 이미지인 'src'를 가지고옴
 json(req.files.map(v=>v.location)은 이미지 경로들
+
+-recommend-
+| api | 경로 | 방식 | 필요 값 | 반환 값 |
+| ---------- | :--------- | :----------: | ----------: | ----------: |
+|추천목록불러오기|api/recommend|get|x|json(추천목록20개)|
+
+로그인상태에서 쿠키값으로 하기때문에 그냥 됨
